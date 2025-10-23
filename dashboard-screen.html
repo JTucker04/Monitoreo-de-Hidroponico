@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Hidropónico - Prototipo V2</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <main class="dashboard">
+        <header class="header">
+            <h1>Monitoreo Hidropónico 🌱</h1>
+            <p>Proyecto Cebo Renacer | Capacidad del Tanque: 50 Litros</p>
+        </header>
+
+        <section class="alertas-notificaciones">
+            <h2>Alertas Recientes 🔔</h2>
+            <ul id="lista-alertas">
+                <li class="alerta alerta-info">Sistema operativo correctamente.</li>
+                <li class="alerta alerta-warning hidden" id="alert-ph">El nivel de pH está fuera del rango óptimo (6.8).</li>
+                <li class="alerta alerta-warning hidden" id="alert-ce">La concentración de nutrientes (CE) es baja.</li>
+                <li class="alerta alerta-critical hidden" id="alert-temp">¡La temperatura del agua es demasiado alta (30°C)!</li>
+            </ul>
+        </section>
+        
+        <section class="indicadores-clave">
+            
+            <div class="card card-agua">
+                <h2>Nivel de Agua 💧</h2>
+                <div class="indicador-visual">
+                    <div id="tank-level" class="tank">
+                        <div id="water-fill" class="water-fill"></div>
+                    </div>
+                </div>
+                <p class="valor-actual">
+                    <span id="valor-agua">45.0 L</span> (<span id="porcentaje-agua">90%</span>)
+                </p>
+            </div>
+
+            <div class="card card-ph">
+                <h2>Nivel de pH 🧪</h2>
+                <div class="indicador-visual ph-bar-container">
+                    <div id="ph-bar" class="ph-bar"></div>
+                </div>
+                <p class="valor-actual">
+                    <span id="valor-ph" class="ph-ok">6.2</span>
+                </p>
+            </div>
+
+            <div class="card card-ce">
+                <h2>Nutrientes (CE) 🧂</h2>
+                <div class="indicador-visual ce-ring-container">
+                    <div id="ce-ring" class="ring-gauge">
+                        <span id="valor-ce-percent">65%</span>
+                    </div>
+                </div>
+                <p class="valor-actual">
+                    <span id="valor-ce">1.8 mS/cm</span> 
+                </p>
+            </div>
+
+            <div class="card card-temp">
+                <h2>Temperatura del Agua 🌡️</h2>
+                <div class="indicador-visual temp-visual">
+                    <span id="valor-temp-icon" class="temp-icon"></span>
+                </div>
+                <p class="valor-actual">
+                    <span id="valor-temp">24.5 ºC</span> 
+                </p>
+            </div>
+
+        </section>
+
+        <section class="historico-graficas">
+            <h2>Histórico de Datos (Últimas 24h)</h2>
+            <div class="chart-container chart-half">
+                <canvas id="graficoAgua"></canvas>
+            </div>
+            <div class="chart-container chart-half">
+                <canvas id="graficoPH"></canvas>
+            </div>
+            <div class="chart-container chart-half">
+                <canvas id="graficoCE"></canvas>
+            </div>
+            <div class="chart-container chart-half">
+                <canvas id="graficoTemp"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
